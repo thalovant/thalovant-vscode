@@ -1,5 +1,13 @@
 # Audit notes
 
+## 2026-12-16
+
+- The extension builds with esbuild 0.25.12. Only vsce 4.1.1 uses the
+  minimatch 11.0.13 override. Remove it when upgrading vsce to a version
+  whose own range includes a patched minimatch. Verify with `npm ls minimatch`,
+  `npm audit` and `npm run package`. The audit returned zero findings after
+  a clean install and the VSIX built with install scripts disabled.
+
 ## 2026-11-20
 
 - `tools/publish_release.py:verify_release` fails on an altered release asset,
